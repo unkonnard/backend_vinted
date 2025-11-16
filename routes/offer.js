@@ -15,13 +15,6 @@ router.post(
   fileUpload(),
   async (req, res) => {
     try {
-      // console.log("BODY", req.body);
-      // console.log("FILES", req.files);
-
-      // const title = req.body.title;
-      // const description = req.body.description;
-      // const price = req.body.price;
-
       const { title, description, price, condition, city, brand, size, color } =
         req.body;
 
@@ -60,7 +53,6 @@ router.post(
 
       await newOffer.save();
 
-      //   const theOffer = await Offer.findById(newOffer._id).populate("owner");
       await newOffer.populate("owner", "account");
 
       res.status(201).json(newOffer);
@@ -73,9 +65,6 @@ router.post(
 
 router.get("/offers", async (req, res) => {
   try {
-    // console.log(req.query);
-    // console.log(new RegExp(req.query.title, "i"));
-
     const filters = {};
 
     if (req.query.title) {
@@ -86,10 +75,7 @@ router.get("/offers", async (req, res) => {
       filters.product_price = {
         $gte: req.query.priceMin,
       };
-      // console.log("filters in if", filters);
     }
-
-    // console.log("test", filters);
 
     if (req.query.priceMax) {
       if (filters.product_price) {
@@ -101,8 +87,6 @@ router.get("/offers", async (req, res) => {
       }
     }
 
-    // console.log("filters", filters);
-
     const sortFilter = {};
 
     if (req.query.sort === "price-asc") {
@@ -110,11 +94,6 @@ router.get("/offers", async (req, res) => {
     } else if (req.query.sort === "price-desc") {
       sortFilter.product_price = "descending";
     }
-
-    // console.log("sortFilter", sortFilter);
-
-    // 5 résultats par page : 1 => 0 ; 2 => 5 ; 3 => 10 ; 4 => 15
-    // 3 résultats par page : 1 => 0 ; 2 => 3 ; 3 => 6 ; 4 => 9
 
     let page = 1;
 
@@ -125,11 +104,8 @@ router.get("/offers", async (req, res) => {
     const limit = 5;
     const skip = (page - 1) * limit;
 
-    // console.log(skip);
-
     const offers = await Offer.find(filters)
       .populate("owner", "account")
-      // .select("product_name product_price")
       .sort(sortFilter)
       .skip(skip)
       .limit(limit);

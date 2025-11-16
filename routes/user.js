@@ -7,7 +7,6 @@ const encBase64 = require("crypto-js/enc-base64");
 
 router.post("/user/signup", async (req, res) => {
   try {
-    // console.log(toto);
     if (!req.body.username || !req.body.email || !req.body.password) {
       return res.status(400).json({ message: "Missing parameters" });
     }
@@ -26,7 +25,6 @@ router.post("/user/signup", async (req, res) => {
       email: req.body.email,
       account: {
         username: req.body.username,
-        // avatar: Object, // nous verrons plus tard comment uploader une image
       },
       newsletter: req.body.newsletter,
       token: token,
@@ -54,8 +52,6 @@ router.post("/user/login", async (req, res) => {
     if (!user) {
       return res.status(401).json({ message: "Unauthorized" });
     }
-
-    // console.log(user);
 
     const newHash = SHA256(req.body.password + user.salt).toString(encBase64);
 
